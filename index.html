@@ -99,7 +99,7 @@ tr.closed > td:first-child { box-shadow: inset 3px 0 #ad4a47; }
 .closed .status { color: var(--red); }
 .status small { color: var(--muted); font-size: .7rem; font-weight: 550; }
 .row-group { display: block; }
-.actions { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.actions { display: flex; gap: 4px; align-items: center; }
 .actions button { padding: 5px 7px; min-height: 35px; font-size: .73rem; white-space: nowrap; }
 .actions button[data-action='close-row'] { color: var(--red); }
 .actions button:disabled { opacity: .45; }
@@ -129,6 +129,7 @@ dialog::backdrop { background: #11291eb5; }
   .workspace-title { padding: 12px 12px 9px; }
   .tools { padding: 7px 9px; }
   td, th { padding-inline: 7px; }
+  .actions button { padding-inline: 5px; }
 }
 @media (max-width: 620px) {
   .mast-inner { gap: 8px; }
@@ -290,6 +291,16 @@ function undoChoice() {
   toast(`Se deshizo la elección del puesto ${position}.`);
 }
 
+function restoreSlot(row) {
+  const free = available(row);
+  if (free === null || free >= row.count) return;
+  const choice = state.events.lastIndexOf(row.id);
+  if (choice !== -1) state.events.splice(choice, 1);
+  state.entries[row.id] = { base: free + 1 + eventCount(row.id), closed: false };
+  update();
+  toast(`Se devolvió un cupo. ${free + 1} libre(s) en la combinación.`);
+}
+
 function setClosed(row, closed) {
   const entry = state.entries[row.id] ?? { base: null };
   state.entries[row.id] = { ...entry, closed };
@@ -347,7 +358,8 @@ function rowHtml(row, showGroup) {
     <td><div class="status">${status}${detail}${tracked ? ` <small>· ${tracked} del bloque</small>` : ''}${showGroup ? `<small class="row-group">${escape(groupByRow.get(row.id))}</small>` : ''}</div>
     <div class="actions"><button type="button" class="quiet" data-action="edit" ${target}>${free === null ? 'Registrar' : 'Editar'}</button>
     <button type="button" class="solid" data-action="take" ${target} aria-label="Descontar un cupo en ${escape(names(row))}" ${canTake ? '' : 'disabled'}>−1 cupo</button>
-    ${free === 0 && !isClosed ? '' : `<button type="button" class="quiet" data-action="${closeAction}" ${target}>${closeLabel}</button>`}</div></td>
+    ${free === 0 && !isClosed ? '' : `<button type="button" class="quiet" data-action="${closeAction}" ${target}>${closeLabel}</button>`}
+    <button type="button" class="quiet" data-action="restore" ${target} aria-label="Añadir un cupo en ${escape(names(row))}" ${free !== null && free < row.count ? '' : 'disabled'}>+1 cupo</button></div></td>
   </tr>`;
 }
 
@@ -452,6 +464,7 @@ $('list').addEventListener('click', event => {
   const row = byId.get(button.dataset.row);
   switch (button.dataset.action) {
     case 'edit': editRow(row); break;
+    case 'restore': restoreSlot(row); break;
     case 'take': addChoice(row); break;
     case 'close-row': setClosed(row,true); break;
     case 'reopen': setClosed(row,false); break;
