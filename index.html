@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12382e">
+<title>Adjudicación de internado | Puesto 156</title>
+<style>:root {
+  color-scheme: light;
+  font: 16px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ink: #172b24; --muted: #53675d; --forest: #12382e; --line: #dce7df;
+  --paper: #f5f8f3; --green: #166347; --green-bg: #e6f5e9; --red: #962e2c;
+  --red-bg: #fcebea; --amber: #814512; --amber-bg: #fff0da;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+button, input, select { font: inherit; }
+button, select, .check { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, .scroller:focus-visible { outline: 3px solid #307a62; outline-offset: 2px; }
+button:disabled { opacity: .48; cursor: default; }
+button { border: 0; border-radius: 8px; min-height: 40px; font-weight: 650; }
+p, h1, h2, h3 { margin: 0; }
+.wrap { width: min(1220px, 100% - 44px); margin-inline: auto; }
+.masthead { background: var(--forest); color: #fff; border-bottom: 4px solid #83b598; }
+.mast-inner { min-height: 185px; padding-block: 26px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.kicker { color: #c3e2d0; font-size: .8rem; letter-spacing: .03em; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+.kicker span { width: 5px; height: 5px; border-radius: 50%; background: #9dd4ab; }
+h1 { font-size: clamp(2rem, 4.5vw, 3.55rem); line-height: 1.04; letter-spacing: -.056em; margin-block: 9px 12px; }
+.subtitle { color: #d8e9df; font-size: .93rem; }
+.subtitle span { margin-inline: 4px; }
+.turn { flex: 0 0 auto; text-align: left; border: 1px solid #54766a; border-radius: 16px; padding: 10px 17px 12px; background: #21483b; }
+.turn span, .turn small { display: block; font-weight: 650; color: #d2eadb; font-size: .78rem; }
+.turn strong { display: block; font-size: 2.55rem; line-height: 1.15; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+.turn b { margin-inline: 2px; color: #9bd3ad; }
+.overview { display: grid; grid-template-columns: 1.12fr 1fr; gap: 16px; margin-block: 20px 26px; }
+.progress-panel, .stats, .workspace { border: 1px solid var(--line); background: #fff; border-radius: 15px; }
+.progress-panel { padding: 13px 16px 11px; }
+.panel-top, .panel-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.panel-top h2 { font-size: .98rem; }
+.progress-count { font-size: .87rem; color: var(--muted); }
+.progress-count strong { color: var(--forest); font-size: 1.35rem; }
+.progress { display: grid; grid-template-columns: repeat(5, 1fr); padding: 0; gap: 6px; margin-block: 7px 6px; list-style: none; }
+.progress li { background: #eff3ef; color: #53675d; font-weight: 650; font-size: .74rem; border-radius: 5px; text-align: center; padding: 4px 3px; }
+.progress li.done { color: #fff; background: var(--green); }
+.panel-bottom p { font-size: .82rem; color: var(--green); font-weight: 700; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+.stat { display: flex; gap: 4px; flex-direction: column; justify-content: center; padding: 12px 11px 12px 15px; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat span { font-size: .78rem; color: var(--muted); font-weight: 650; }
+.stat strong { font-size: 2.1rem; line-height: 1.1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.stat.available strong { color: var(--green); }
+.quiet { color: var(--forest); background: #fff; border: 1px solid #cbdad1; padding: 6px 10px; }
+.quiet:hover:not(:disabled) { background: #edf5ef; }
+.small { min-height: 31px; font-size: .75rem; padding-block: 4px; }
+.solid { background: var(--green); color: #fff; padding-inline: 13px; }
+.solid:hover:not(:disabled) { background: #0f5037; }
+.workspace-title { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; padding: 17px 18px 12px; }
+.workspace-title h2 { font-size: 1.45rem; line-height: 1.12; letter-spacing: -.04em; }
+.workspace-title p { margin-top: 5px; font-size: .83rem; color: var(--muted); }
+.saved { align-self: center; color: #426553; font-size: .75rem; white-space: nowrap; }
+.groups { padding: 2px 14px 0; display: flex; gap: 7px; overflow: auto; scrollbar-width: thin; }
+.groups button { min-width: max-content; background: #f2f6f1; color: #3c594b; font-size: .79rem; border: 1px solid #e1ebe1; padding: 6px 11px; }
+.groups button[aria-pressed='true'] { background: #205441; color: #fff; border-color: #205441; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; align-items: center; border-bottom: 1px solid var(--line); }
+.search { display: flex; align-items: center; gap: 6px; min-width: 185px; flex: 1 1 215px; color: var(--muted); border: 1px solid #cfded4; padding: 0 8px; border-radius: 8px; }
+.search input { width: 100%; min-width: 0; padding: 7px 2px; height: 39px; font-size: 1rem; border: none; background: transparent; color: var(--ink); }
+.search:focus-within { outline: 2px solid #46826d; }
+.search input:focus-visible { outline: none; }
+.check { display: flex; align-items: center; gap: 5px; white-space: nowrap; padding: 6px 7px; font-weight: 660; font-size: .78rem; min-height: 39px; }
+.check input, .choice input { accent-color: var(--green); width: 16px; height: 16px; }
+.order select { height: 39px; border: 1px solid #cfded4; border-radius: 8px; padding-inline: 7px; background: #fff; color: var(--ink); font-size: .83rem; }
+.group { margin: 0; }
+.group + .group { border-top: 1px solid var(--line); }
+.group-title { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; padding: 13px 16px 9px; }
+.group-title h3 { font-size: 1rem; }
+.group-title p { font-size: .72rem; color: var(--muted); text-align: right; }
+.scroller { width: 100%; overflow-x: auto; scrollbar-width: thin; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 745px; table-layout: fixed; }
+col.col-count { width: 7%; } col.col-site { width: 20%; } col.col-time { width: 12%; }
+col.col-priority { width: 12%; } col.col-control { width: 29%; }
+th { background: #eaf1eb; text-align: left; color: #365549; font-size: .73rem; padding: 7px 9px; line-height: 1.25; }
+th:first-child, td:first-child { text-align: center; }
+td { padding: 8px 9px; border-bottom: 1px solid #dee9e1; font-size: .83rem; vertical-align: middle; overflow-wrap: anywhere; }
+tr.open > td { background: var(--green-bg); border-color: #cde4d2; }
+tr.closed > td { background: var(--red-bg); border-color: #f0d1cf; }
+tr.open > td:first-child { box-shadow: inset 3px 0 #438b65; }
+tr.closed > td:first-child { box-shadow: inset 3px 0 #ad4a47; }
+.cap { font-size: 1.13rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.site { font-weight: 650; line-height: 1.25; }
+.site small, .time span { display: block; font-size: .72rem; font-weight: 500; color: #53675d; margin-top: 2px; }
+.time b { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 700; }
+.badge { display: inline-block; border-radius: 6px; padding: 4px 6px; font-size: .7rem; font-weight: 750; line-height: 1.2; }
+.badge.near { color: var(--green); background: #d5efda; }
+.badge.medium { color: var(--amber); background: var(--amber-bg); }
+.badge.far { color: var(--red); background: #f7d7d6; }
+.verify { display: block; margin-top: 4px; color: var(--amber); font-size: .67rem; }
+.status { margin-bottom: 4px; font-size: .8rem; font-weight: 750; }
+.open .status { color: var(--green); }
+.closed .status { color: var(--red); }
+.status small { color: var(--muted); font-size: .7rem; font-weight: 550; }
+.row-group { display: block; }
+.actions { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.actions button { padding: 5px 7px; min-height: 35px; font-size: .73rem; white-space: nowrap; }
+.actions button[data-action='close-row'] { color: var(--red); }
+.actions button:disabled { opacity: .45; }
+.empty { padding: 22px 16px; color: var(--muted); font-size: .9rem; }
+.source { margin: 14px 0 28px; color: var(--muted); font-size: .79rem; }
+.source summary { font-weight: 700; cursor: pointer; }
+.source p { margin-top: 6px; max-width: 85ch; }
+dialog { border: 1px solid var(--line); border-radius: 16px; color: var(--ink); width: min(445px, 100% - 24px); padding: 16px 18px; box-shadow: 0 16px 65px #12271950; }
+dialog::backdrop { background: #11291eb5; }
+.dialog-head, .dialog-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dialog-head h2 { font-size: 1.25rem; }
+.close { font-size: 1.25rem; width: 39px; padding: 0; }
+#edit-pair { margin-top: 7px; font-size: .87rem; }
+.limit { font-size: .76rem; color: var(--muted); margin-top: 3px; }
+.choice { display: flex; gap: 10px; border: 0; padding: 10px 0; margin: 0; }
+.choice label { display: flex; gap: 4px; align-items: center; cursor: pointer; font-weight: 650; }
+.amount-label { display: block; font-weight: 650; font-size: .82rem; }
+#amount { width: 100%; border: 1px solid #9eb5a8; border-radius: 8px; padding: 7px 10px; min-height: 43px; font-size: 1.05rem; }
+.error { color: var(--red); font-size: .75rem; min-height: 1.15rem; }
+.toast { position: fixed; right: 14px; bottom: 13px; z-index: 3; border-radius: 9px; max-width: min(420px, calc(100% - 28px)); box-shadow: 0 6px 22px #12271935; background: #163f31; color: #fff; padding: 9px 11px; font-size: .82rem; pointer-events: none; }
+.toast:empty { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 20px); }
+  .mast-inner { min-height: 143px; padding-block: 16px; }
+  .overview { gap: 9px; margin-block: 11px 14px; }
+  .workspace-title { padding: 12px 12px 9px; }
+  .tools { padding: 7px 9px; }
+  td, th { padding-inline: 7px; }
+}
+@media (max-width: 620px) {
+  .mast-inner { gap: 8px; }
+  .subtitle, .turn small { font-size: .73rem; }
+  .turn { flex-basis: 105px; padding: 8px; }
+  .turn strong { font-size: 2rem; }
+  h1 { font-size: 1.85rem; }
+  .overview { grid-template-columns: 1fr; }
+  .stats { min-height: 78px; }
+  .stat { padding: 7px; }
+  .stat strong { font-size: 1.65rem; }
+  .saved { white-space: normal; max-width: 84px; text-align: right; font-size: .66rem; }
+}
+@media (orientation:landscape) and (max-height:530px) and (max-width:1000px) {
+  .mast-inner { min-height: auto; padding-block: 5px; }
+  h1 { margin-block: 2px 1px; font-size: 1.5rem; }
+  .turn { padding: 3px 10px; }
+  .turn strong { font-size: 1.65rem; }
+  .turn span, .turn small, .subtitle, .kicker { font-size: .66rem; }
+  .overview { margin-block: 5px; }
+  .progress-panel { padding: 3px 9px; }
+  .progress { margin-block: 3px; }
+  .progress li { padding-block: 2px; }
+  .stat strong { font-size: 1.55rem; }
+  .workspace-title { padding: 5px 10px; }
+  .workspace-title h2 { font-size: 1.15rem; }
+  .workspace-title p { margin-top: 1px; }
+  .groups button { min-height: 32px; }
+  .tools { padding-block: 4px; }
+  .group-title { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <div>
+      <p class="kicker">Enfermería <span></span> Internado 2027</p>
+      <h1>Adjudicación de plazas</h1>
+      <p class="subtitle">2027.1 y 2027.2 <span>·</span> 421 plazas en 5 grupos de sedes</p>
+    </div>
+    <div class="turn"><span>Mi turno</span><strong>156</strong><small>11:00 a. m. <b>·</b> 6.ª del bloque 151–200</small></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="overview" aria-label="Resumen de adjudicación">
+    <div class="progress-panel">
+      <div class="panel-top"><h2>Antes de mi turno</h2><div class="progress-count"><strong id="tracked">0</strong><span> de 5</span></div></div>
+      <ol class="progress" id="progress" aria-label="Puestos 151 al 155"></ol>
+      <div class="panel-bottom"><p id="next">Sigue el puesto 151</p><button id="undo" class="quiet small" type="button" disabled>Deshacer última</button></div>
+    </div>
+    <div class="stats" aria-label="Cupos registrados">
+      <div class="stat available"><span>Libres confirmados</span><strong id="free">0</strong></div>
+      <div class="stat"><span>Ocupados registrados</span><strong id="occupied">0</strong></div>
+      <div class="stat"><span>Cupos por revisar</span><strong id="unreviewed">421</strong></div>
+    </div>
+  </section>
+
+  <section class="workspace" aria-labelledby="list-title">
+    <div class="workspace-title"><div><h2 id="list-title">Sedes de práctica</h2><p>Registra los cupos que veas al entrar. Pulsa <strong>−1 cupo</strong> por cada elección anterior.</p></div><span class="saved" id="saved">Guardado en este navegador</span></div>
+    <nav id="groups" class="groups" aria-label="Grupos de sedes"></nav>
+    <div class="tools" aria-label="Filtrar las sedes">
+      <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Buscar por sede o distrito" aria-label="Buscar por sede o distrito"></label>
+      <label class="check"><input id="only-open" type="checkbox">Solo abiertas</label>
+      <label class="check"><input id="hide-far" type="checkbox">Ocultar lejanas</label>
+      <label class="order"><span class="sr-only">Orden</span><select id="sort"><option value="school">Orden del Excel</option><option value="near">Prioridad y tiempo</option></select></label>
+    </div>
+    <div id="list"></div>
+  </section>
+  <details class="source"><summary>Sobre los datos</summary><p>Las plazas y las parejas siguen las cinco pestañas del Excel de la escuela. Los tiempos vienen de «SEDES INTERNADO.xlsx». Si los tiempos de un mismo hospital difieren entre pestañas de la guía, se muestra el de su grupo. Los cupos y tiempos marcados para confirmar requieren revisión cuando se anuncie la fila.</p><p>La prioridad verde recoge las opciones preferidas de la guía, como Clínica Universitaria y la pareja de Collique con Bernales. Sabogal figura como regular según la indicación recibida. Los destinos alejados, incluido Huacho, Ancón y Barranca, llevan una etiqueta roja. El color de la fila indica disponibilidad y el de la etiqueta indica cercanía.</p></details>
+</main>
+
+<dialog id="editor" aria-labelledby="edit-title">
+  <form id="edit-form">
+    <div class="dialog-head"><h2 id="edit-title">Registrar cupos</h2><button type="button" class="quiet close" id="cancel" aria-label="Cerrar ventana">×</button></div>
+    <p id="edit-pair"></p>
+    <p id="edit-limit" class="limit"></p>
+    <fieldset class="choice"><legend class="sr-only">Cantidad que quiero anotar</legend><label><input type="radio" name="kind" value="free" checked>Libres</label><label><input type="radio" name="kind" value="occupied">Ocupados</label></fieldset>
+    <label class="amount-label" for="amount" id="amount-label">Cupos libres ahora</label>
+    <input id="amount" type="number" inputmode="numeric" min="0" step="1" required>
+    <p id="edit-error" class="error" role="alert"></p>
+    <div class="dialog-foot"><button id="pending" type="button" class="quiet">Dejar por revisar</button><button type="submit" class="solid">Guardar cupos</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="workspace-data" type="application/json">[{"id": "diris-1", "name": "DIRESA Lima Región", "count": 80, "rows": [{"id": "1-4", "first": {"key": "hospital de huacho", "name": "Hospital de Huacho", "shift": "", "minutes": 180, "note": "", "ref": "D3"}, "second": {"key": "socorro", "name": "C.S. Socorro, Huacho", "shift": "", "minutes": 180, "note": "", "ref": "G3"}, "priority": "far", "count": 10, "refs": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "inferred": 0}, {"id": "1-14", "first": {"key": "hospital de huacho", "name": "Hospital de Huacho", "shift": "", "minutes": 180, "note": "", "ref": "D3"}, "second": {"key": "manzanares", "name": "C.S. Manzanares, Huacho", "shift": "", "minutes": 180, "note": "", "ref": "G8"}, "priority": "far", "count": 20, "refs": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33], "inferred": 0}, {"id": "1-34", "first": {"key": "hospital de huacho", "name": "Hospital de Huacho", "shift": "", "minutes": 180, "note": "", "ref": "D3"}, "second": {"key": "huallmay", "name": "C.S. Huallmay", "shift": "", "minutes": 180, "note": "", "ref": "G13"}, "priority": "far", "count": 10, "refs": [34, 35, 36, 37, 38, 39, 40, 41, 42, 43], "inferred": 9}, {"id": "1-44", "first": {"key": "socorro", "name": "C.S. Socorro, Huacho", "shift": "", "minutes": 180, "note": "", "ref": "G3"}, "second": {"key": "hospital de huacho", "name": "Hospital de Huacho", "shift": "", "minutes": 180, "note": "", "ref": "D3"}, "priority": "far", "count": 10, "refs": [44, 45, 46, 47, 48, 49, 50, 51, 52, 53], "inferred": 0}, {"id": "1-54", "first": {"key": "manzanares", "name": "C.S. Manzanares, Huacho", "shift": "", "minutes": 180, "note": "", "ref": "G8"}, "second": {"key": "hospital de huacho", "name": "Hospital de Huacho", "shift": "", "minutes": 180, "note": "", "ref": "D3"}, "priority": "far", "count": 20, "refs": [54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73], "inferred": 0}, {"id": "1-74", "first": {"key": "huallmay", "name": "C.S. Huallmay", "shift": "", "minutes": 180, "note": "", "ref": "G13"}, "second": {"key": "hospital de huacho", "name": "Hospital de Huacho", "shift": "", "minutes": 180, "note": "", "ref": "D3"}, "priority": "far", "count": 10, "refs": [74, 75, 76, 77, 78, 79, 80, 81, 82, 83], "inferred": 0}]}, {"id": "diris-2", "name": "DIRESA Callao", "count": 80, "rows": [{"id": "2-4", "first": {"key": "alberto barton", "name": "C.S. Alberto Barton, Callao", "shift": "mañana", "minutes": 120, "note": "", "ref": "D39"}, "second": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "priority": "far", "count": 2, "refs": [4, 5], "inferred": 0}, {"id": "2-6", "first": {"key": "alberto barton", "name": "C.S. Alberto Barton, Callao", "shift": "tarde", "minutes": 120, "note": "", "ref": "D39"}, "second": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "priority": "far", "count": 2, "refs": [6, 7], "inferred": 0}, {"id": "2-8", "first": {"key": "villa los reyes", "name": "C.M.I. Villa Los Reyes, Ventanilla", "shift": "mañana", "minutes": 90, "note": "", "ref": "D42"}, "second": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "priority": "medium", "count": 5, "refs": [8, 9, 10, 11, 12], "inferred": 0}, {"id": "2-13", "first": {"key": "villa los reyes", "name": "C.M.I. Villa Los Reyes, Ventanilla", "shift": "tarde", "minutes": 90, "note": "", "ref": "D42"}, "second": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "priority": "medium", "count": 5, "refs": [13, 14, 15, 16, 17], "inferred": 0}, {"id": "2-18", "first": {"key": "sesquicentenario", "name": "C.S. Sesquicentenario, Callao", "shift": "mañana", "minutes": 80, "note": "", "ref": "D47"}, "second": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "priority": "medium", "count": 3, "refs": [18, 19, 20], "inferred": 0}, {"id": "2-21", "first": {"key": "sesquicentenario", "name": "C.S. Sesquicentenario, Callao", "shift": "tarde", "minutes": 80, "note": "", "ref": "D47"}, "second": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "priority": "medium", "count": 2, "refs": [21, 22], "inferred": 2}, {"id": "2-23", "first": {"key": "carmen de la legua", "name": "C.S. Carmen de la Legua", "shift": "mañana", "minutes": 100, "note": "", "ref": "D52"}, "second": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 140, "note": "", "ref": "G52"}, "priority": "far", "count": 3, "refs": [23, 24, 25], "inferred": 0}, {"id": "2-26", "first": {"key": "carmen de la legua", "name": "C.S. Carmen de la Legua", "shift": "tarde", "minutes": 100, "note": "", "ref": "D52"}, "second": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 140, "note": "", "ref": "G52"}, "priority": "far", "count": 3, "refs": [26, 27, 28], "inferred": 0}, {"id": "2-29", "first": {"key": "boca negra", "name": "C.S. Bocanegra, Callao", "shift": "mañana", "minutes": 90, "note": "", "ref": "D55"}, "second": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 140, "note": "", "ref": "G52"}, "priority": "far", "count": 4, "refs": [29, 30, 31, 32], "inferred": 0}, {"id": "2-33", "first": {"key": "boca negra", "name": "C.S. Bocanegra, Callao", "shift": "tarde", "minutes": 90, "note": "", "ref": "D55"}, "second": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 130, "note": "", "ref": "G57"}, "priority": "far", "count": 4, "refs": [33, 34, 35, 36], "inferred": 0}, {"id": "2-37", "first": {"key": "faucett", "name": "C.S. Faucett, Callao", "shift": "", "minutes": 110, "note": "", "ref": "D60"}, "second": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 130, "note": "", "ref": "G57"}, "priority": "far", "count": 3, "refs": [37, 38, 39], "inferred": 0}, {"id": "2-40", "first": {"key": "gambeta", "name": "C.S. Gambeta, Callao", "shift": "mañana", "minutes": 145, "note": "", "ref": "D63"}, "second": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 130, "note": "", "ref": "G57"}, "priority": "far", "count": 2, "refs": [40, 41], "inferred": 0}, {"id": "2-42", "first": {"key": "gambeta", "name": "C.S. Gambeta, Callao", "shift": "tarde", "minutes": 145, "note": "", "ref": "D63"}, "second": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 130, "note": "", "ref": "G57"}, "priority": "far", "count": 2, "refs": [42, 43], "inferred": 0}, {"id": "2-44", "first": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "second": {"key": "alberto barton", "name": "C.S. Alberto Barton, Callao", "shift": "mañana", "minutes": 120, "note": "", "ref": "D39"}, "priority": "far", "count": 2, "refs": [44, 45], "inferred": 0}, {"id": "2-46", "first": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "second": {"key": "alberto barton", "name": "C.S. Alberto Barton, Callao", "shift": "tarde", "minutes": 120, "note": "", "ref": "D39"}, "priority": "far", "count": 2, "refs": [46, 47], "inferred": 0}, {"id": "2-48", "first": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "second": {"key": "villa los reyes", "name": "C.M.I. Villa Los Reyes, Ventanilla", "shift": "mañana", "minutes": 90, "note": "", "ref": "D42"}, "priority": "medium", "count": 5, "refs": [48, 49, 50, 51, 52], "inferred": 0}, {"id": "2-53", "first": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "second": {"key": "villa los reyes", "name": "C.M.I. Villa Los Reyes, Ventanilla", "shift": "tarde", "minutes": 90, "note": "", "ref": "D42"}, "priority": "medium", "count": 5, "refs": [53, 54, 55, 56, 57], "inferred": 0}, {"id": "2-58", "first": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "second": {"key": "sesquicentenario", "name": "C.S. Sesquicentenario, Callao", "shift": "mañana", "minutes": 80, "note": "", "ref": "D47"}, "priority": "medium", "count": 3, "refs": [58, 59, 60], "inferred": 0}, {"id": "2-61", "first": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "second": {"key": "sesquicentenario", "name": "C.S. Sesquicentenario, Callao", "shift": "tarde", "minutes": 80, "note": "", "ref": "D47"}, "priority": "medium", "count": 2, "refs": [61, 62], "inferred": 0}, {"id": "2-63", "first": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 140, "note": "", "ref": "G52"}, "second": {"key": "carmen de la legua", "name": "C.S. Carmen de la Legua", "shift": "mañana", "minutes": 100, "note": "", "ref": "D52"}, "priority": "far", "count": 3, "refs": [63, 64, 65], "inferred": 0}, {"id": "2-66", "first": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 140, "note": "", "ref": "G52"}, "second": {"key": "carmen de la legua", "name": "C.S. Carmen de la Legua", "shift": "tarde", "minutes": 100, "note": "", "ref": "D52"}, "priority": "far", "count": 3, "refs": [66, 67, 68], "inferred": 0}, {"id": "2-69", "first": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 140, "note": "", "ref": "G52"}, "second": {"key": "boca negra", "name": "C.S. Bocanegra, Callao", "shift": "mañana", "minutes": 90, "note": "", "ref": "D55"}, "priority": "far", "count": 4, "refs": [69, 70, 71, 72], "inferred": 1}, {"id": "2-73", "first": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 130, "note": "", "ref": "G57"}, "second": {"key": "boca negra", "name": "C.S. Bocanegra, Callao", "shift": "tarde", "minutes": 90, "note": "", "ref": "D55"}, "priority": "far", "count": 4, "refs": [73, 74, 75, 76], "inferred": 1}, {"id": "2-77", "first": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 130, "note": "", "ref": "G57"}, "second": {"key": "faucett", "name": "C.S. Faucett, Callao", "shift": "mañana", "minutes": 110, "note": "", "ref": "D60"}, "priority": "far", "count": 3, "refs": [77, 78, 79], "inferred": 0}, {"id": "2-80", "first": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 130, "note": "", "ref": "G57"}, "second": {"key": "gambeta", "name": "C.S. Gambeta, Callao", "shift": "mañana", "minutes": 145, "note": "", "ref": "D63"}, "priority": "far", "count": 2, "refs": [80, 81], "inferred": 0}, {"id": "2-82", "first": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 130, "note": "", "ref": "G57"}, "second": {"key": "gambeta", "name": "C.S. Gambeta, Callao", "shift": "tarde", "minutes": 145, "note": "", "ref": "D63"}, "priority": "far", "count": 2, "refs": [82, 83], "inferred": 0}]}, {"id": "diris-3", "name": "DIRIS Lima Norte", "count": 90, "rows": [{"id": "3-4", "first": {"key": "laderas", "name": "C.S. Laderas de Chillón, Puente Piedra", "shift": "", "minutes": 60, "note": "", "ref": "M16"}, "second": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "priority": "medium", "count": 4, "refs": [4, 5, 6, 7], "inferred": 0}, {"id": "3-8", "first": {"key": "la ensenada", "name": "C.S. La Ensenada, Puente Piedra", "shift": "", "minutes": 45, "note": "", "ref": "M20"}, "second": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "priority": "medium", "count": 4, "refs": [8, 9, 10, 11], "inferred": 0}, {"id": "3-12", "first": {"key": "gustavo lanatta comas", "name": "C.S. Gustavo Lanatta, Collique — Comas", "shift": "", "minutes": 30, "note": "Cerro alto", "ref": "M24"}, "second": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "priority": "near", "count": 4, "refs": [12, 13, 14, 15], "inferred": 0}, {"id": "3-16", "first": {"key": "primavera", "name": "C.S. Primavera, Los Olivos", "shift": "", "minutes": 55, "note": "", "ref": "M28"}, "second": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "priority": "medium", "count": 4, "refs": [16, 17, 18, 19], "inferred": 0}, {"id": "3-20", "first": {"key": "olivos de pro", "name": "C.S. Olivos de Pro, Los Olivos", "shift": "", "minutes": 43, "note": "", "ref": "M32"}, "second": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "priority": "medium", "count": 4, "refs": [20, 21, 22, 23], "inferred": 0}, {"id": "3-24", "first": {"key": "la flor", "name": "C.S. La Flor, Carabayllo", "shift": "", "minutes": 60, "note": "", "ref": "M36"}, "second": {"key": "casimiro", "name": "Hospital Casimiro Ulloa, Miraflores", "shift": "", "minutes": 80, "note": "", "ref": "O36"}, "priority": "far", "count": 5, "refs": [24, 25, 26, 27, 28], "inferred": 0}, {"id": "3-29", "first": {"key": "confraternidad", "name": "C.S. Confraternidad, Los Olivos", "shift": "", "minutes": 25, "note": "", "ref": "M41"}, "second": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "priority": "medium", "count": 6, "refs": [29, 30, 31, 32, 33, 34], "inferred": 0}, {"id": "3-35", "first": {"key": "piedra liza", "name": "C.M.I. Piedra Liza, Rímac", "shift": "", "minutes": 80, "note": "", "ref": "M47"}, "second": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "priority": "medium", "count": 4, "refs": [35, 36, 37, 38], "inferred": 0}, {"id": "3-39", "first": {"key": "sagrado corazon", "name": "C.S. Sagrado Corazón de Jesús, Los Olivos", "shift": "", "minutes": 40, "note": "", "ref": "M51"}, "second": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 82, "note": "", "ref": "O51"}, "priority": "medium", "count": 3, "refs": [39, 40, 41], "inferred": 0}, {"id": "3-42", "first": {"key": "villa los angeles", "name": "C.S. Villa Los Ángeles, Rímac", "shift": "", "minutes": 60, "note": "", "ref": "M54"}, "second": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 82, "note": "", "ref": "O51"}, "priority": "medium", "count": 3, "refs": [42, 43, 44], "inferred": 0}, {"id": "3-45", "first": {"key": "ancon", "name": "C.M.I. Ancón", "shift": "", "minutes": 116, "note": "", "ref": "M57"}, "second": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 82, "note": "", "ref": "O51"}, "priority": "far", "count": 4, "refs": [45, 46, 47, 48], "inferred": 0}, {"id": "3-49", "first": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "second": {"key": "laderas", "name": "C.S. Laderas de Chillón, Puente Piedra", "shift": "", "minutes": 60, "note": "", "ref": "M16"}, "priority": "medium", "count": 4, "refs": [49, 50, 51, 52], "inferred": 0}, {"id": "3-53", "first": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "second": {"key": "la ensenada", "name": "C.S. La Ensenada, Puente Piedra", "shift": "", "minutes": 45, "note": "", "ref": "M20"}, "priority": "medium", "count": 4, "refs": [53, 54, 55, 56], "inferred": 0}, {"id": "3-57", "first": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "second": {"key": "gustavo lanatta comas", "name": "C.S. Gustavo Lanatta, Collique — Comas", "shift": "", "minutes": 30, "note": "Cerro alto", "ref": "M24"}, "priority": "near", "count": 4, "refs": [57, 58, 59, 60], "inferred": 0}, {"id": "3-61", "first": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "second": {"key": "primavera", "name": "C.S. Primavera, Los Olivos", "shift": "", "minutes": 55, "note": "", "ref": "M28"}, "priority": "medium", "count": 4, "refs": [61, 62, 63, 64], "inferred": 0}, {"id": "3-65", "first": {"key": "sergio bernales", "name": "Hospital Sergio Bernales, Comas", "shift": "", "minutes": 10, "note": "", "ref": "O16"}, "second": {"key": "olivos de pro", "name": "C.S. Olivos de Pro, Los Olivos", "shift": "", "minutes": 43, "note": "", "ref": "M32"}, "priority": "medium", "count": 4, "refs": [65, 66, 67, 68], "inferred": 0}, {"id": "3-69", "first": {"key": "casimiro", "name": "Hospital Casimiro Ulloa, Miraflores", "shift": "", "minutes": 80, "note": "", "ref": "O36"}, "second": {"key": "la flor", "name": "C.S. La Flor, Carabayllo", "shift": "", "minutes": 60, "note": "", "ref": "M36"}, "priority": "far", "count": 5, "refs": [69, 70, 71, 72, 73], "inferred": 0}, {"id": "3-74", "first": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "second": {"key": "confraternidad", "name": "C.S. Confraternidad, Los Olivos", "shift": "", "minutes": 25, "note": "", "ref": "M41"}, "priority": "medium", "count": 6, "refs": [74, 75, 76, 77, 78, 79], "inferred": 0}, {"id": "3-80", "first": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "second": {"key": "piedra liza", "name": "C.M.I. Piedra Liza, Rímac", "shift": "", "minutes": 80, "note": "", "ref": "M47"}, "priority": "medium", "count": 4, "refs": [80, 81, 82, 83], "inferred": 0}, {"id": "3-84", "first": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 82, "note": "", "ref": "O51"}, "second": {"key": "sagrado corazon", "name": "C.S. Sagrado Corazón de Jesús, Los Olivos", "shift": "", "minutes": 40, "note": "", "ref": "M51"}, "priority": "medium", "count": 3, "refs": [84, 85, 86], "inferred": 0}, {"id": "3-87", "first": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 82, "note": "", "ref": "O51"}, "second": {"key": "villa los angeles", "name": "C.S. Villa Los Ángeles, Rímac", "shift": "", "minutes": 60, "note": "", "ref": "M54"}, "priority": "medium", "count": 3, "refs": [87, 88, 89], "inferred": 0}, {"id": "3-90", "first": {"key": "daniel alcides carrion", "name": "Hospital Daniel Alcides Carrión, Bellavista", "shift": "", "minutes": 82, "note": "", "ref": "O51"}, "second": {"key": "ancon", "name": "C.M.I. Ancón", "shift": "", "minutes": 116, "note": "", "ref": "M57"}, "priority": "far", "count": 4, "refs": [90, 91, 92, 93], "inferred": 0}]}, {"id": "diris-4", "name": "Sedes no MINSA", "count": 88, "rows": [{"id": "4-4", "first": {"key": "militar hospitalario", "name": "Hospital Militar (hospitalario)", "shift": "", "minutes": 80, "note": "", "ref": "U3"}, "second": {"key": "militar comunitario", "name": "Hospital Militar (comunitario)", "shift": "", "minutes": null, "note": "", "ref": null}, "priority": "medium", "count": 5, "refs": [4, 5, 6, 7, 8], "inferred": 0}, {"id": "4-9", "first": {"key": "militar comunitario", "name": "Hospital Militar (comunitario)", "shift": "", "minutes": null, "note": "", "ref": null}, "second": {"key": "militar hospitalario", "name": "Hospital Militar (hospitalario)", "shift": "", "minutes": 80, "note": "", "ref": "U3"}, "priority": "medium", "count": 5, "refs": [9, 10, 11, 12, 13], "inferred": 1}, {"id": "4-14", "first": {"key": "lanatta lujan essalud huacho hospitalario", "name": "Hospital Gustavo Lanatta Luján EsSalud, Huacho (hospitalario)", "shift": "", "minutes": 180, "note": "", "ref": "U13"}, "second": {"key": "lanatta lujan essalud huacho comunitario", "name": "Hospital Gustavo Lanatta Luján EsSalud, Huacho (comunitario)", "shift": "", "minutes": 180, "note": "", "ref": "X13"}, "priority": "far", "count": 11, "refs": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "inferred": 0}, {"id": "4-25", "first": {"key": "lanatta lujan essalud huacho comunitario", "name": "Hospital Gustavo Lanatta Luján EsSalud, Huacho (comunitario)", "shift": "", "minutes": 180, "note": "", "ref": "X13"}, "second": {"key": "lanatta lujan essalud huacho hospitalario", "name": "Hospital Gustavo Lanatta Luján EsSalud, Huacho (hospitalario)", "shift": "", "minutes": 180, "note": "", "ref": "U13"}, "priority": "far", "count": 11, "refs": [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35], "inferred": 0}, {"id": "4-36", "first": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "second": {"key": "cap metropolit", "name": "CAP Metropolitano, La Perla", "shift": "", "minutes": 80, "note": "", "ref": "X35"}, "priority": "medium", "count": 5, "refs": [36, 37, 38, 39, 40], "inferred": 0}, {"id": "4-41", "first": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "second": {"key": "cap carabayllo", "name": "CAP Carabayllo, Tungasuca", "shift": "", "minutes": 20, "note": "", "ref": "X40"}, "priority": "near", "count": 5, "refs": [41, 42, 43, 44, 45], "inferred": 0}, {"id": "4-46", "first": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "second": {"key": "cap barranca", "name": "CAP Barranca", "shift": "", "minutes": 180, "note": "", "ref": "U68"}, "priority": "far", "count": 10, "refs": [46, 47, 48, 49, 50, 51, 52, 53, 54, 55], "inferred": 0}, {"id": "4-56", "first": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "second": {"key": "amakella", "name": "C.S. Amakella, San Martín de Porres", "shift": "", "minutes": 52, "note": "", "ref": "X55"}, "priority": "medium", "count": 3, "refs": [56, 57, 58], "inferred": 0}, {"id": "4-59", "first": {"key": "cap metropolit", "name": "CAP Metropolitano, La Perla", "shift": "", "minutes": 80, "note": "", "ref": "X35"}, "second": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "priority": "medium", "count": 5, "refs": [59, 60, 61, 62, 63], "inferred": 0}, {"id": "4-64", "first": {"key": "cap carabayllo", "name": "CAP Carabayllo, Tungasuca", "shift": "", "minutes": 20, "note": "", "ref": "X40"}, "second": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "priority": "near", "count": 5, "refs": [64, 65, 66, 67, 68], "inferred": 0}, {"id": "4-69", "first": {"key": "cap barranca", "name": "CAP Barranca", "shift": "", "minutes": 180, "note": "", "ref": "U68"}, "second": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "priority": "far", "count": 10, "refs": [69, 70, 71, 72, 73, 74, 75, 76, 77, 78], "inferred": 0}, {"id": "4-79", "first": {"key": "amakella", "name": "C.S. Amakella, San Martín de Porres", "shift": "", "minutes": 52, "note": "", "ref": "X55"}, "second": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "priority": "medium", "count": 3, "refs": [79, 80, 81], "inferred": 0}, {"id": "4-82", "first": {"key": "casimiro", "name": "Hospital Casimiro Ulloa, Miraflores", "shift": "", "minutes": 80, "note": "", "ref": "O36"}, "second": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "priority": "far", "count": 5, "refs": [82, 83, 84, 85, 86], "inferred": 0}, {"id": "4-87", "first": {"key": "ventanilla", "name": "Hospital de Ventanilla", "shift": "", "minutes": 110, "note": "", "ref": "G39"}, "second": {"key": "casimiro", "name": "Hospital Casimiro Ulloa, Miraflores", "shift": "", "minutes": 80, "note": "", "ref": "O36"}, "priority": "far", "count": 5, "refs": [87, 88, 89, 90, 91], "inferred": 0}]}, {"id": "diris-5", "name": "Sedes con sola una rotación", "count": 83, "rows": [{"id": "5-4", "first": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "second": {"key": "luis negreiros", "name": "Hospital Luis Negreiros, Callao", "shift": "", "minutes": 57, "note": "", "ref": "AE3"}, "priority": "medium", "count": 20, "refs": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "inferred": 0}, {"id": "5-24", "first": {"key": "sabogal", "name": "Hospital Alberto Sabogal, Bellavista", "shift": "", "minutes": 80, "note": "", "ref": "AE23"}, "second": {"key": "sabogal", "name": "Hospital Alberto Sabogal, Bellavista", "shift": "", "minutes": 80, "note": "", "ref": "AE23"}, "priority": "medium", "count": 28, "refs": [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51], "inferred": 0}, {"id": "5-52", "first": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 73, "note": "", "ref": "AE51"}, "second": {"key": "de la policia", "name": "Hospital de la Policía, Jesús María", "shift": "", "minutes": 73, "note": "", "ref": "AE51"}, "priority": "far", "count": 25, "refs": [52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76], "inferred": 0}, {"id": "5-78", "first": {"key": "clinica universitaria", "name": "Clínica Universitaria, Comas", "shift": "", "minutes": 21, "note": "", "ref": "AE77"}, "second": {"key": "clinica universitaria", "name": "Clínica Universitaria, Comas", "shift": "", "minutes": 21, "note": "", "ref": "AE77"}, "priority": "near", "count": 10, "refs": [78, 79, 80, 81, 82, 83, 84, 85, 86, 87], "inferred": 0}]}]</script>
+<script>'use strict';
+
+const groups = JSON.parse(document.getElementById('workspace-data').textContent);
+const byId = new Map(groups.flatMap(group => group.rows.map(row => [row.id, row])));
+const groupByRow = new Map(groups.flatMap(group => group.rows.map(row => [row.id, group.name])));
+const storageKey = 'internado-2027-adjudicacion-156:v1:' + location.pathname;
+const blockStart = 151;
+const priorCount = 5;
+const priority = { near: 'Muy cercana', medium: 'Regular', far: 'Lejana' };
+const order = { near: 0, medium: 1, far: 2 };
+const $ = id => document.getElementById(id);
+const fresh = () => ({ entries: {}, events: [], filters: { group: 'all', onlyOpen: false, hideFar: false, sort: 'school' } });
+let state = fresh();
+let search = '';
+let editingId = null;
+let toastTimer;
+
+function explainStorageFailure() {
+  $('saved').textContent = 'Guardado local no disponible';
+  $('saved').style.color = '#962e2c';
+}
+
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey));
+  if (stored && stored.entries && Array.isArray(stored.events)) {
+    state = { entries: stored.entries, events: stored.events.filter(id => byId.has(id)).slice(0, priorCount), filters: { ...fresh().filters, ...stored.filters } };
+  }
+} catch {
+  explainStorageFailure();
+}
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    explainStorageFailure();
+  }
+}
+
+function eventCount(id) {
+  return state.events.filter(value => value === id).length;
+}
+
+function available(row) {
+  const entry = state.entries[row.id];
+  if (entry?.closed) return 0;
+  return entry?.base == null ? null : Math.max(0, entry.base - eventCount(row.id));
+}
+
+function names(row) {
+  return `${row.first.name} → ${row.second.name}`;
+}
+
+function toast(text) {
+  clearTimeout(toastTimer);
+  $('toast').textContent = text;
+  toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 2500);
+}
+
+function addChoice(row) {
+  if (state.events.length >= priorCount || !(available(row) > 0)) return;
+  state.events.push(row.id);
+  update();
+  const position = blockStart + state.events.length - 1;
+  toast(state.events.length === priorCount ? `Puesto ${position} registrado. Ya es tu turno, 156.` : `Puesto ${position} registrado. ${available(row)} libre(s) en la combinación.`);
+}
+
+function undoChoice() {
+  if (!state.events.length) return;
+  const position = blockStart + state.events.length - 1;
+  state.events.pop();
+  update();
+  toast(`Se deshizo la elección del puesto ${position}.`);
+}
+
+function setClosed(row, closed) {
+  const entry = state.entries[row.id] ?? { base: null };
+  state.entries[row.id] = { ...entry, closed };
+  update();
+  if (closed) toast('Fila cerrada. Puedes reabrirla desde la misma fila.');
+  else toast(available(row) > 0 ? 'Fila abierta nuevamente.' : 'Fila reabierta. Verifica sus cupos.');
+}
+
+function totals(rows) {
+  return rows.reduce((sum,row) => {
+    const free = available(row);
+    if (free === null) sum.unknown += row.count;
+    else {
+      sum.free += free;
+      sum.occupied += row.count - free;
+    }
+    return sum;
+  }, { free: 0, occupied: 0, unknown: 0 });
+}
+
+const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const normalized = text => text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
+
+function duration(value) {
+  if (value === null) return 'Sin dato';
+  if (value < 60) return `${value} min`;
+  const hour = Math.floor(value / 60);
+  const remainder = value % 60;
+  return remainder ? `${hour} h ${remainder} min` : `${hour} h`;
+}
+
+function siteHtml(site) {
+  const detail = [site.shift ? site.shift[0].toUpperCase() + site.shift.slice(1) : '', site.note].filter(Boolean);
+  return `<div class="site">${escape(site.name)}${detail.length ? `<small>${escape(detail.join(' · '))}</small>` : ''}</div>`;
+}
+
+function rowHtml(row, showGroup) {
+  const free = available(row);
+  const tracked = eventCount(row.id);
+  const css = free === null ? 'unreviewed' : free > 0 ? 'open' : 'closed';
+  const status = free === null ? 'Por revisar' : free === 0 ? 'Cerrada' : `${free} libre${free === 1 ? '' : 's'}`;
+  const target = `data-row="${row.id}"`;
+  const canTake = free > 0 && state.events.length < priorCount;
+  const detail = free === null ? '' : `<small> · ${row.count - free} ocup.</small>`;
+  const refs = row.refs.length === 1 ? `Fila ${row.refs[0]}` : `Filas ${row.refs[0]}–${row.refs.at(-1)}`;
+  const verify = row.inferred ? `<small class="verify" title="La guía completó una celda vacía de la escuela. Confirma la pareja al adjudicar.">Verificar ${row.inferred} ${row.inferred === 1 ? 'cupo' : 'cupos'}</small>` : '';
+  const isClosed = state.entries[row.id]?.closed;
+  const closeAction = isClosed ? 'reopen' : 'close-row';
+  const closeLabel = isClosed ? 'Reabrir' : 'Cerrar';
+  return `<tr class="${css}" data-id="${row.id}">
+    <td class="cap" title="${escape(refs)}">${row.count}</td>
+    <td>${siteHtml(row.first)}</td><td>${siteHtml(row.second)}</td>
+    <td class="time"><span>1.ª <b>${duration(row.first.minutes)}</b></span><span>2.ª <b>${duration(row.second.minutes)}</b></span></td>
+    <td><span class="badge ${row.priority}">${priority[row.priority]}</span>${verify}</td>
+    <td><div class="status">${status}${detail}${tracked ? ` <small>· ${tracked} del bloque</small>` : ''}${showGroup ? `<small class="row-group">${escape(groupByRow.get(row.id))}</small>` : ''}</div>
+    <div class="actions"><button type="button" class="quiet" data-action="edit" ${target}>${free === null ? 'Registrar' : 'Editar'}</button>
+    <button type="button" class="solid" data-action="take" ${target} aria-label="Descontar un cupo en ${escape(names(row))}" ${canTake ? '' : 'disabled'}>−1 cupo</button>
+    ${free === 0 && !isClosed ? '' : `<button type="button" class="quiet" data-action="${closeAction}" ${target}>${closeLabel}</button>`}</div></td>
+  </tr>`;
+}
+
+function compareRows(a,b) {
+  const worst = row => Math.max(row.first.minutes ?? Infinity, row.second.minutes ?? Infinity);
+  const sum = row => (row.first.minutes ?? Infinity) + (row.second.minutes ?? Infinity);
+  return order[a.priority] - order[b.priority] || worst(a) - worst(b) || sum(a) - sum(b);
+}
+
+function renderGroup(group, rows) {
+  const counts = totals(group.rows);
+  const picking = group.id === 'pick';
+  return `<section class="group" id="${group.id}"><div class="group-title"><h3>${escape(group.name)}</h3><p>${picking ? '' : `${group.count} plazas · `}${counts.free} libres confirmados</p></div>
+    <div class="scroller" tabindex="0" aria-label="Tabla de ${escape(group.name)}"><table aria-label="${escape(group.name)}"><colgroup><col class="col-count"><col class="col-site"><col class="col-site"><col class="col-time"><col class="col-priority"><col class="col-control"></colgroup>
+    <thead><tr><th scope="col">N.º de plazas</th><th scope="col">Sede de práctica<br>Rotación 1</th><th scope="col">Sede de práctica<br>Rotación 2</th><th scope="col">Tiempos</th><th scope="col">Prioridad</th><th scope="col">Cupos y seguimiento</th></tr></thead>
+    <tbody>${rows.map(row => rowHtml(row,picking)).join('')}</tbody></table></div></section>`;
+}
+
+function renderList() {
+  const container = $('list');
+  const active = document.activeElement;
+  const focus = active?.dataset.row ? [active.dataset.row, active.dataset.action] : null;
+  const scrolls = new Map([...container.querySelectorAll('.scroller')].map(el => [el.parentElement.id, el.scrollLeft]));
+  const needle = normalized(search);
+  const { group, onlyOpen, hideFar, sort } = state.filters;
+  const matching = row => (!needle || normalized(names(row)).includes(needle)) && (!hideFar || row.priority !== 'far');
+  if (group === 'pick') {
+    const rows = [...byId.values()].filter(row => matching(row) && available(row) > 0).sort(compareRows);
+    container.innerHTML = rows.length ? renderGroup({id:'pick', name:'Opciones confirmadas por cercanía', rows}, rows) : '<p class="empty">Aquí aparecerán las opciones que registres con cupos libres y coincidan con tus filtros.</p>';
+  } else {
+    container.innerHTML = groups.filter(item => group === 'all' || item.id === group).map(item => {
+      const rows = item.rows.filter(row => matching(row) && (!onlyOpen || available(row) > 0));
+      if (sort === 'near') rows.sort(compareRows);
+      return rows.length ? renderGroup(item,rows) : '';
+    }).join('') || '<p class="empty">No hay filas con estos filtros. Desactiva algún filtro para ver más opciones.</p>';
+  }
+  for (const scroller of container.querySelectorAll('.scroller')) scroller.scrollLeft = scrolls.get(scroller.parentElement.id) ?? 0;
+  if (focus) {
+    const row = container.querySelector(`[data-id="${focus[0]}"]`);
+    const button = row?.querySelector(`[data-action="${focus[1]}"]:not(:disabled)`) ?? row?.querySelector('[data-action="edit"]');
+    button?.focus({ preventScroll:true });
+  }
+}
+
+function render() {
+  const flags = state.filters;
+  $('groups').innerHTML = [{ id: 'all', name: 'Todas' }, { id:'pick', name:'Para elegir' }, ...groups].map(group => `<button type="button" data-group="${group.id}" aria-pressed="${flags.group === group.id}">${escape(group.name)}</button>`).join('');
+  $('only-open').checked = flags.onlyOpen;
+  $('hide-far').checked = flags.hideFar;
+  $('sort').value = flags.sort;
+  $('only-open').disabled = flags.group === 'pick';
+  $('sort').disabled = flags.group === 'pick';
+  const numbers = totals([...byId.values()]);
+  for (const [id,value] of [['free',numbers.free], ['occupied',numbers.occupied], ['unreviewed',numbers.unknown], ['tracked',state.events.length]]) $(id).textContent = value;
+  $('next').textContent = state.events.length < priorCount ? `Sigue el puesto ${blockStart + state.events.length}` : 'Ya es tu turno · Puesto 156';
+  $('undo').disabled = state.events.length === 0;
+  $('progress').innerHTML = Array.from({length: priorCount}, (_, index) => {
+    const assigned = state.events[index];
+    const label = assigned ? `, ${escape(names(byId.get(assigned)))}` : ', pendiente';
+    return `<li class="${assigned ? 'done' : ''}" title="Puesto ${blockStart + index}${label}">${blockStart + index}${assigned ? ' ✓' : ''}</li>`;
+  }).join('');
+  renderList();
+}
+
+function update() {
+  persist();
+  render();
+}
+
+function editRow(row) {
+  editingId = row.id;
+  $('edit-pair').textContent = `${row.first.name}${row.first.shift ? ' ('+row.first.shift+')' : ''} → ${row.second.name}${row.second.shift ? ' ('+row.second.shift+')' : ''}`;
+  const tracked = eventCount(row.id);
+  const trackedLabel = tracked ? ` · ${tracked} ya descontado(s) aquí` : '';
+  $('edit-limit').textContent = `${row.count} cupos iniciales${trackedLabel}`;
+  $('edit-form').querySelector('[value="free"]').checked = true;
+  $('pending').disabled = tracked > 0;
+  $('pending').title = tracked ? 'Deshaz primero las elecciones registradas en esta fila.' : '';
+  changeKind();
+  $('editor').showModal();
+  $('amount').focus();
+  $('amount').select();
+}
+
+function changeKind() {
+  const row = byId.get(editingId);
+  const kind = $('edit-form').querySelector('[name="kind"]:checked').value;
+  const free = available(row);
+  const tracked = eventCount(row.id);
+  const input = $('amount');
+  const isFree = kind === 'free';
+  input.min = isFree ? 0 : tracked;
+  input.max = isFree ? row.count - tracked : row.count;
+  input.value = free === null ? '' : (isFree ? free : row.count - free);
+  $('amount-label').textContent = isFree ? 'Cupos libres ahora' : 'Cupos ocupados ahora';
+  $('edit-error').textContent = '';
+}
+
+$('list').addEventListener('click', event => {
+  const button = event.target.closest('button[data-row]');
+  if (!button) return;
+  const row = byId.get(button.dataset.row);
+  switch (button.dataset.action) {
+    case 'edit': editRow(row); break;
+    case 'take': addChoice(row); break;
+    case 'close-row': setClosed(row,true); break;
+    case 'reopen': setClosed(row,false); break;
+  }
+});
+$('groups').addEventListener('click', event => {
+  const button = event.target.closest('button[data-group]');
+  if (!button) return;
+  state.filters.group = button.dataset.group;
+  update();
+  $('groups').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+});
+$('search').addEventListener('input', event => { search = event.target.value; renderList(); });
+$('only-open').addEventListener('change', event => { state.filters.onlyOpen = event.target.checked; update(); });
+$('hide-far').addEventListener('change', event => { state.filters.hideFar = event.target.checked; update(); });
+$('sort').addEventListener('change', event => { state.filters.sort = event.target.value; update(); });
+$('undo').addEventListener('click', undoChoice);
+$('cancel').addEventListener('click', () => $('editor').close());
+$('edit-form').querySelectorAll('[name="kind"]').forEach(input => input.addEventListener('change', changeKind));
+$('pending').addEventListener('click', () => {
+  if (eventCount(editingId) > 0) return;
+  delete state.entries[editingId];
+  $('editor').close();
+  update();
+});
+$('edit-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const row = byId.get(editingId);
+  const input = $('amount');
+  const amount = input.valueAsNumber;
+  const kind = $('edit-form').querySelector('[name="kind"]:checked').value;
+  if (!Number.isInteger(amount) || amount < Number(input.min) || amount > Number(input.max)) {
+    $('edit-error').textContent = `Escribe un número entre ${input.min} y ${input.max}.`;
+    return;
+  }
+  const free = kind === 'free' ? amount : row.count - amount;
+  state.entries[row.id] = { base: free + eventCount(row.id), closed: false };
+  $('editor').close();
+  update();
+  toast(free ? `La fila tiene ${free} cupo(s) libre(s).` : 'Fila cerrada. Quedaron 0 cupos.');
+});
+
+render();
+</script>
+</body>
+</html>
